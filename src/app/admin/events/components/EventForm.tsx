@@ -224,6 +224,7 @@ export default function EventForm({ initialData, onSubmit, loading }: EventFormP
     picName: "",
     picContact: "",
     taskUrl: "",
+    interviewLink: "",
     isActive: true,
   };
 
@@ -242,6 +243,7 @@ export default function EventForm({ initialData, onSubmit, loading }: EventFormP
             picName: toStringValue(pic.name),
             picContact: toStringValue(pic.contact),
             taskUrl: division.taskUrl || "",
+            interviewLink: division.interviewLink || "",
             isActive: division.isActive !== undefined ? division.isActive : true,
             _key: division.id || genKey(),
           };
@@ -602,6 +604,7 @@ export default function EventForm({ initialData, onSubmit, loading }: EventFormP
       description: d.description,
       jobdesc: d.jobdesc,
       taskUrl: d.taskUrl,
+      interviewLink: d.interviewLink.trim(),
       picName: d.picName,
       picContact: d.picContact
     }));
@@ -926,6 +929,11 @@ export default function EventForm({ initialData, onSubmit, loading }: EventFormP
             <div className="flex flex-col gap-1">
               <label className="text-sm">Kontak PIC</label>
               <input type="text" name="picContact" value={item.picContact} onChange={(e) => handleDivisionChange(index, e)} className="border border-[#8F344A] bg-white p-2 rounded-md text-neutral-900 placeholder:text-neutral-400" placeholder="Contoh: Line/WA" />
+            </div>
+            <div className="flex flex-col gap-1">
+              <label className="text-sm">Link Jadwal Wawancara</label>
+              <input type="url" name="interviewLink" value={item.interviewLink} onChange={(e) => handleDivisionChange(index, e)} className="border border-[#8F344A] bg-white p-2 rounded-md text-neutral-900 placeholder:text-neutral-400" placeholder="https://calendly.com/..." />
+              <p className="text-xs text-white/60 mt-1">Opsional. Link harus diawali <span className="font-mono">http://</span> atau <span className="font-mono">https://</span>. Peserta cukup klik link ini untuk memilih jadwal wawancara.</p>
             </div>
             <div className="flex flex-col gap-1">
               <label className="text-sm">Link Tugas Khusus Divisi</label>

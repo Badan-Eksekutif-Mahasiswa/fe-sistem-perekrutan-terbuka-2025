@@ -338,6 +338,16 @@ const DashboardPage = () => {
                                     {div.choiceOrder}
                                   </span>
                                   <span>{div.divisionName}</span>
+                                  {div.interviewLink && (
+                                    <a
+                                      href={div.interviewLink}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="text-primary-100 underline underline-offset-4 hover:text-white"
+                                    >
+                                      Jadwal wawancara
+                                    </a>
+                                  )}
                                 </div>
                               ))}
                             </div>
