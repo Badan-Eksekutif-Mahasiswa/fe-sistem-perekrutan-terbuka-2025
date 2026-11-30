@@ -64,6 +64,7 @@ export type EventFormDivision = {
   description: string;
   jobdesc: string;
   taskUrl: string;
+  interviewLink: string;
   picName: string;
   picContact: string;
 };
@@ -77,6 +78,7 @@ export type DivisionPayload = {
   description?: string;
   jobdesc?: string;
   taskUrl?: string;
+  interviewLink?: string;
   PIC?: {
     name: string;
     contact: string;
