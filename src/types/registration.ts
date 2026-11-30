@@ -210,6 +210,7 @@ export interface RegistrationStatusResponse {
 export interface ApplicationDivision {
   divisionId: string;
   divisionName: string;
+  interviewLink?: string | null;
   choiceOrder: number;
 }
 

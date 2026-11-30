@@ -27,6 +27,7 @@ function toDivisionPayload(eventId: string, division: EventFormDivision): Divisi
     description: division.description,
     jobdesc: division.jobdesc,
     taskUrl: division.taskUrl,
+    interviewLink: division.interviewLink,
     PIC: {
       name: division.picName,
       contact: division.picContact,
