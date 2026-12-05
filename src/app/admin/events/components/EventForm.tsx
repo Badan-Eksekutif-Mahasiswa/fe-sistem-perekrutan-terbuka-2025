@@ -225,6 +225,7 @@ export default function EventForm({ initialData, onSubmit, loading }: EventFormP
     picContact: "",
     taskUrl: "",
     interviewLink: "",
+    interviewLinkAudience: "PASSED_ONLY",
     isActive: true,
   };
 
@@ -244,6 +245,7 @@ export default function EventForm({ initialData, onSubmit, loading }: EventFormP
             picContact: toStringValue(pic.contact),
             taskUrl: division.taskUrl || "",
             interviewLink: division.interviewLink || "",
+            interviewLinkAudience: division.interviewLinkAudience ?? "PASSED_ONLY",
             isActive: division.isActive !== undefined ? division.isActive : true,
             _key: division.id || genKey(),
           };
@@ -605,6 +607,7 @@ export default function EventForm({ initialData, onSubmit, loading }: EventFormP
       jobdesc: d.jobdesc,
       taskUrl: d.taskUrl,
       interviewLink: d.interviewLink.trim(),
+      interviewLinkAudience: d.interviewLinkAudience,
       picName: d.picName,
       picContact: d.picContact
     }));
@@ -934,6 +937,14 @@ export default function EventForm({ initialData, onSubmit, loading }: EventFormP
               <label className="text-sm">Link Jadwal Wawancara</label>
               <input type="url" name="interviewLink" value={item.interviewLink} onChange={(e) => handleDivisionChange(index, e)} className="border border-[#8F344A] bg-white p-2 rounded-md text-neutral-900 placeholder:text-neutral-400" placeholder="https://calendly.com/..." />
               <p className="text-xs text-white/60 mt-1">Opsional. Link harus diawali <span className="font-mono">http://</span> atau <span className="font-mono">https://</span>. Peserta cukup klik link ini untuk memilih jadwal wawancara.</p>
+            </div>
+            <div className="flex flex-col gap-1">
+              <label className="text-sm" htmlFor={`interviewLinkAudience-${index}`}>Link Wawancara Terlihat Oleh</label>
+              <select id={`interviewLinkAudience-${index}`} name="interviewLinkAudience" value={item.interviewLinkAudience} onChange={(e) => handleDivisionChange(index, e)} className="border border-[#8F344A] bg-white p-2 rounded-md text-neutral-900 placeholder:text-neutral-400">
+                <option value="PASSED_ONLY">Lolos administrasi</option>
+                <option value="ALL">Semua pendaftar</option>
+              </select>
+              <p className="text-xs text-white/60 mt-1">Semua pendaftar berarti setiap peserta yang sudah submit, termasuk yang belum diperiksa atau ditolak.</p>
             </div>
             <div className="flex flex-col gap-1">
               <label className="text-sm">Link Tugas Khusus Divisi</label>
