@@ -26,6 +26,9 @@ export interface SubmissionRequirement {
 }
 
 // Division Type
+/** Siapa yang boleh melihat Division.interviewLink di sisi peserta. */
+export type InterviewLinkAudience = "ALL" | "PASSED_ONLY";
+
 export interface Division {
   id: string;
   name: string;
@@ -39,6 +42,7 @@ export interface Division {
   eventId: string;
   cover: string | null;
   interviewLink: string | null;
+  interviewLinkAudience?: InterviewLinkAudience;
   taskUrl: string | null;
   maxQuota: number | null;
   hasDivisionTask: boolean;

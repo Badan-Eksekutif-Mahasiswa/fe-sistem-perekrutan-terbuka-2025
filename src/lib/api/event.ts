@@ -1,4 +1,4 @@
-import { Division, Event, AllEventsResponse, EventByIdResponse } from "@/types/event";
+import { Division, Event, AllEventsResponse, EventByIdResponse, InterviewLinkAudience } from "@/types/event";
 import { BACKEND_URL } from "@/lib/api/config";
 
 const API_BASE_URL = BACKEND_URL;
@@ -65,6 +65,7 @@ export type EventFormDivision = {
   jobdesc: string;
   taskUrl: string;
   interviewLink: string;
+  interviewLinkAudience: InterviewLinkAudience;
   picName: string;
   picContact: string;
 };
@@ -79,6 +80,7 @@ export type DivisionPayload = {
   jobdesc?: string;
   taskUrl?: string;
   interviewLink?: string;
+  interviewLinkAudience?: InterviewLinkAudience;
   PIC?: {
     name: string;
     contact: string;
